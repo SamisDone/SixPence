@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://sixpence.onrender.com/"><img alt="Live site" src="https://img.shields.io/badge/live-sixpence.onrender.com-0e7a4b?style=flat-square"></a>
+  <a href="https://sixpence.web-applications.workers.dev/"><img alt="Live site" src="https://img.shields.io/badge/live-sixpence.web--applications.workers.dev-0e7a4b?style=flat-square"></a>
   <a href="https://github.com/SamisDone/Sixpence/actions/workflows/tests.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/SamisDone/Sixpence/tests.yml?branch=main&label=tests&style=flat-square"></a>
   <img alt="PHP 8.1+" src="https://img.shields.io/badge/PHP-8.1%2B-1c1b18?style=flat-square&logo=php&logoColor=white">
   <img alt="No trackers" src="https://img.shields.io/badge/trackers-0-57544c?style=flat-square">
@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="https://sixpence.onrender.com/"><b>Try Sixpence →</b></a>
+  <a href="https://sixpence.web-applications.workers.dev/"><b>Try Sixpence →</b></a>
 </p>
 
 <p align="center">
@@ -198,4 +198,4 @@ Found a security issue? Please report it privately through [GitHub](https://gith
 
 Copyright © 2026 Samonwita Sarker. **All rights reserved.**
 
-This repository is public so the work can be seen, but it is **not** open source. You may not copy, modify, redistribute, host or reuse the code, design or assets without written permission. See [LICENSE](LICENSE) for details. To use Sixpence, visit the [live site](https://sixpence.onrender.com/).
+This repository is public so the work can be seen, but it is **not** open source. You may not copy, modify, redistribute, host or reuse the code, design or assets without written permission. See [LICENSE](LICENSE) for details. To use Sixpence, visit the [live site](https://sixpence.web-applications.workers.dev/).

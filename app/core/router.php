@@ -5,6 +5,9 @@
  */
 defined('SIXPENCE') || exit;
 
+const OLD_HOST = 'sixpence.onrender.com';
+const NEW_ADDRESS = 'https://sixpence.web-applications.workers.dev';
+
 /** URL path => [page file in app/pages, arguments available to the page as $route_args]. */
 function routes(): array
 {
@@ -113,6 +116,16 @@ function url_with(array $changes, string $fragment = ''): string
 function dispatch(): void
 {
     $path = request_path();
+
+    // The site moved to Cloudflare, which passes requests on to this server with
+    // X-Sixpence-Via set. Send visitors who still use the old address over there.
+    if (in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)
+        && ($_SERVER['HTTP_HOST'] ?? '') === OLD_HOST
+        && empty($_SERVER['HTTP_X_SIXPENCE_VIA'])
+        && !in_array($path, ['health', 'healthz'], true)) {
+        header('Location: ' . NEW_ADDRESS . ($_SERVER['REQUEST_URI'] ?? '/'), true, 302);
+        return;
+    }
 
     if (preg_match('~^([a-z0-9-]+)\.php$~', $path, $m)) {
         $legacy = legacy_routes();
