@@ -9,3 +9,5 @@ storage/mail/
 *.md
 LICENSE
 .env
+.env.*
+!.env.example

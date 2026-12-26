@@ -1,5 +1,7 @@
-# Local configuration
+# Local configuration, including backup copies
 .env
+.env.*
+!.env.example
 
 # Logs
 *.log
