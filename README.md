@@ -163,7 +163,7 @@ Sixpence is plain PHP 8.1+ with no framework, no Composer packages and no build 
 - **Self-contained front end.** One CSS design system with light and dark tokens, a little progressive-enhancement JavaScript, and fonts and Chart.js served locally. Every page works without JavaScript. Motion is kept short and purposeful — a page-to-page crossfade, sections that rise into place on the landing page — and stands down entirely for *prefers-reduced-motion*.
 - **Its own PDF engine and mail client.** Reports are drawn as vector PDFs by a small in-house writer; email goes through a built-in SMTP client (STARTTLS/SSL, AUTH) behind a queue, so a slow mail server never slows a page.
 - **Schema migrations** run automatically on first connect, and older databases upgrade in place.
-- **Tested.** A dependency-free suite of 68 unit and end-to-end tests covers money handling, recurrence, budgets, notifications, email, PDF output, migrations, and security properties such as CSRF, access control, escaping and rate limits. A GitHub Actions workflow runs it on PHP 8.1 to 8.4 against PostgreSQL 16.
+- **Tested.** A dependency-free suite of 70 unit and end-to-end tests covers money handling, recurrence, budgets, notifications, email, PDF output, migrations, and security properties such as CSRF, access control, escaping and rate limits. A GitHub Actions workflow runs it on PHP 8.1 to 8.4 against PostgreSQL 16.
 
 ```
 app/
