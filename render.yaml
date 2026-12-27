@@ -21,5 +21,9 @@ services:
       # DB_TYPE is not needed here.
       - key: DATABASE_URL
         sync: false # secret: set it in the Render dashboard; syncs leave it alone
+      # The same random value as the Cloudflare Worker's PROXY_SECRET. Without it every
+      # visitor counts as one address, and shares one set of sign-in and reset limits.
+      - key: PROXY_SECRET
+        sync: false
       # Set these in the Render dashboard (not here) to keep secrets safe:
       # APP_URL, MAIL_DRIVER, MAIL_HOST, MAIL_PORT, etc.

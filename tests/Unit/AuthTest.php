@@ -96,3 +96,47 @@ test('reset requests for unknown emails do nothing and are rate limited', functi
     expect_same(3, count_rows('SELECT COUNT(*) FROM mail_queue WHERE to_email = ?', [$user['email']]), 'three per email per hour');
     unset($_SERVER['REMOTE_ADDR']);
 });
+
+test('client_ip believes the forwarded address only when the proxy secret matches', function () {
+    $_SERVER['REMOTE_ADDR'] = '10.0.0.1';
+    $_SERVER['HTTP_X_SIXPENCE_CLIENT_IP'] = '198.51.100.23';
+    $_SERVER['HTTP_X_SIXPENCE_SECRET'] = 'right';
+
+    putenv('PROXY_SECRET');
+    expect_same('10.0.0.1', client_ip(), 'ignored when no secret is configured');
+
+    putenv('PROXY_SECRET=right');
+    expect_same('198.51.100.23', client_ip());
+
+    $_SERVER['HTTP_X_SIXPENCE_CLIENT_IP'] = 'not-an-address';
+    expect_same('10.0.0.1', client_ip(), 'ignored when it is not an address');
+
+    $_SERVER['HTTP_X_SIXPENCE_CLIENT_IP'] = '198.51.100.23';
+    $_SERVER['HTTP_X_SIXPENCE_SECRET'] = 'wrong';
+    expect_same('10.0.0.1', client_ip(), 'ignored when the secret is wrong');
+
+    unset($_SERVER['HTTP_X_SIXPENCE_SECRET']);
+    expect_same('10.0.0.1', client_ip(), 'ignored when the secret is missing');
+
+    putenv('PROXY_SECRET');
+    unset($_SERVER['REMOTE_ADDR'], $_SERVER['HTTP_X_SIXPENCE_CLIENT_IP']);
+});
+
+test('one visitor being locked out does not lock out others behind the same proxy', function () {
+    $user = make_user('proxy');
+    putenv('PROXY_SECRET=right');
+    $_SERVER['REMOTE_ADDR'] = '10.0.0.1';
+    $_SERVER['HTTP_X_SIXPENCE_SECRET'] = 'right';
+
+    $_SERVER['HTTP_X_SIXPENCE_CLIENT_IP'] = '203.0.113.' . random_int(1, 250);
+    for ($i = 0; $i < 5; $i++) {
+        attempt_login($user['username'], 'wrong');
+    }
+    expect_same('locked', attempt_login($user['username'], 'Str0ng#pass')['status']);
+
+    $_SERVER['HTTP_X_SIXPENCE_CLIENT_IP'] = '198.51.100.23';
+    expect_same('ok', attempt_login($user['username'], 'Str0ng#pass')['status']);
+
+    putenv('PROXY_SECRET');
+    unset($_SERVER['REMOTE_ADDR'], $_SERVER['HTTP_X_SIXPENCE_SECRET'], $_SERVER['HTTP_X_SIXPENCE_CLIENT_IP']);
+});

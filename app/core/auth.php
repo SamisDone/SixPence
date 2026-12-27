@@ -359,8 +359,22 @@ function rate_limit_hit(string $bucket, int $max, int $window): bool
     return (int) $row['attempts'] + 1 > $max;
 }
 
+/**
+ * The visitor's address, for throttling.
+ *
+ * Visitors arrive through the Cloudflare Worker, so REMOTE_ADDR is a proxy that everyone
+ * shares. The Worker sends the real address along with a secret. Without the matching
+ * secret the header is ignored, because anyone could send it to dodge the limits.
+ */
 function client_ip(): string
 {
+    $secret = env('PROXY_SECRET');
+    $visitor = (string) ($_SERVER['HTTP_X_SIXPENCE_CLIENT_IP'] ?? '');
+    if ($secret !== null
+        && hash_equals($secret, (string) ($_SERVER['HTTP_X_SIXPENCE_SECRET'] ?? ''))
+        && filter_var($visitor, FILTER_VALIDATE_IP)) {
+        return $visitor;
+    }
     return $_SERVER['REMOTE_ADDR'] ?? 'cli';
 }
 

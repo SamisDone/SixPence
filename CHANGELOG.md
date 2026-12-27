@@ -9,6 +9,7 @@
 - Renamed from FinPulse to Sixpence.
 
 ### Fixed
+- Sign-in lockouts and password-reset limits are counted per visitor again. Behind the Cloudflare Worker every visitor had the same address, so one person's failed sign-ins could lock an account's owner out. Needs `PROXY_SECRET` set to the same value on Render and on the Worker.
 - The sidebar user chip no longer overflows the sidebar when an email address is long; every level of the flex/grid chain now caps its intrinsic width.
 - `tests/run.php` no longer inherits `DATABASE_URL` from `.env`, which could point the suite at a live database.
 
